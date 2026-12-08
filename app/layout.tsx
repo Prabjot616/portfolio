@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import { Analytics } from '@vercel/analytics/next';
 import "./globals.css";
 
 // Self-hosted, so next/font/local (rather than raw @font-face in CSS) buys
@@ -42,7 +43,10 @@ export default function RootLayout({
       lang="en"
       className={`${caveat.variable} ${architectsDaughter.variable} h-full antialiased`}
     >
-      <body className="flex min-h-full flex-col">{children}</body>
+      <body className="flex min-h-full flex-col">
+        {children}
+        <Analytics />
+      </body>
     </html>
   );
 }
